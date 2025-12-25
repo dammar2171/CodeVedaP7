@@ -17,6 +17,8 @@ const Form = () => {
 
     handleInsertData(fullname, email, address, number);
 
+    alert("Data Added successfully");
+
     fullnameRef.current.value = "";
     emailRef.current.value = "";
     addressRef.current.value = "";

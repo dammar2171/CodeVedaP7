@@ -1,4 +1,4 @@
-import { createContext, useEffect, useReducer } from "react";
+import { createContext, useEffect, useReducer, useState } from "react";
 
 export const StoreContext = createContext();
 
@@ -14,12 +14,22 @@ const dataReducer = (state, action) => {
         number: action.payload.number,
       },
     ];
+  } else if (action.type === "DELETE_DATA") {
+    newData = state.filter((item) => item.email !== action.payload.email);
+  } else if (action.type === "UPDATE_DATA") {
+    return state.map((item) =>
+      item.email === action.payload.email
+        ? { ...item, ...action.payload.updatedData }
+        : item
+    );
   }
   return newData;
 };
 
 const StoreContextProvider = ({ children }) => {
   const [data, dispatch] = useReducer(dataReducer, []);
+  const [showModal, setShowModal] = useState(false);
+  const [selectedData, setSelectedData] = useState(null);
 
   const handleInsertData = (fullname, email, address, number) => {
     const addData = {
@@ -34,11 +44,41 @@ const StoreContextProvider = ({ children }) => {
     dispatch(addData);
   };
 
-  useEffect(()=>{
-    
-  },[])
+  const handleDeleteData = (email) => {
+    const deleteData = {
+      type: "DELETE_DATA",
+      payload: {
+        email,
+      },
+    };
+    dispatch(deleteData);
+  };
+
+  const handleUpdateData = (email, updatedData) => {
+    const updateData = {
+      type: "UPDATE_DATA",
+      payload: {
+        email,
+        updatedData,
+      },
+    };
+    dispatch(updateData);
+  };
+
+  useEffect(() => {}, []);
   return (
-    <StoreContext.Provider value={{ handleInsertData }}>
+    <StoreContext.Provider
+      value={{
+        data,
+        showModal,
+        setShowModal,
+        selectedData,
+        setSelectedData,
+        handleInsertData,
+        handleDeleteData,
+        handleUpdateData,
+      }}
+    >
       {children}
     </StoreContext.Provider>
   );

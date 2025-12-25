@@ -7,6 +7,7 @@ import Information from "./pages/Information";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import StoreContextProvider from "./store/Store";
+import UpdateModal from "./components/UpdateModal";
 function App() {
   return (
     <StoreContextProvider>

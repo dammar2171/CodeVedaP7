@@ -4,7 +4,8 @@ section{
   padding: 40px 40px;
 }
 .list-container {
-  max-width: 520px;
+  max-width: 900px;
+  height: 60vh;
   margin: 0 auto;
   background: #0f172a;
   border-radius: 14px;
