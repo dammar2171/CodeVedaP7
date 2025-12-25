@@ -1,0 +1,71 @@
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 40px;
+  background: #0f172a; 
+  width: 100%;
+}
+
+.custom-form {
+  width: 100%;
+  max-width: 420px;
+  background: #1e293b; 
+  padding: 24px 28px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.form-label {
+  color: #cbd5e1;
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: #0f172a;
+  color: #fff;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #10b981;
+  background: #1e293b;
+}
+
+.btn {
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.btn-primary {
+  background: #10b981;
+  border: none;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #059669;
+  transform: translateY(-2px);
+}
+
+.mb-3 {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 480px) {
+  .custom-form {
+    padding: 20px;
+  }
+  .form-control {
+    padding: 8px 10px;
+  }
+}
