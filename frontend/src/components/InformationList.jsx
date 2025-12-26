@@ -1,9 +1,16 @@
 import { useContext } from "react";
 import "../css/InformationList.css";
+import axios from "axios";
 import { StoreContext } from "../store/Store";
 function InformationList() {
-  const { data, handleDeleteData, setShowModal, setSelectedData } =
+  const { fetchedData, handleDeleteData, setShowModal, setSelectedData } =
     useContext(StoreContext);
+
+  const handleDeleteBtn = async (email) => {
+    await axios.delete(`http://localhost:5000/data/deleteData/${email}`);
+    handleDeleteData(email);
+    alert("data deleted sucessfully");
+  };
 
   const handleUpdateBtn = (item) => {
     setSelectedData(item);
@@ -18,7 +25,7 @@ function InformationList() {
               <span> FullName</span> | <span>Email</span> | <span>Address</span>{" "}
               |<span>Number</span> | <span>Action</span>
             </li>
-            {data.map((item, index) => (
+            {fetchedData.map((item, index) => (
               <li key={index} className="list-group-item">
                 {item.fullname} |{item.email} | {item.address} | {item.number} |{" "}
                 <div className="d-flex gap-3">
@@ -29,10 +36,7 @@ function InformationList() {
                     Update
                   </button>
                   <button
-                    onClick={() => {
-                      handleDeleteData(item.email);
-                      alert("data deleted sucessfully");
-                    }}
+                    onClick={() => handleDeleteBtn(item.email)}
                     className="delete-btn"
                   >
                     delete
@@ -40,7 +44,7 @@ function InformationList() {
                 </div>
               </li>
             ))}
-            {data.length == 0 && (
+            {fetchedData.length == 0 && (
               <li className="list-group-item">
                 <h3 className="text-danger">No data found!!</h3>
               </li>

@@ -1,5 +1,6 @@
 import { useContext, useRef } from "react";
 import { StoreContext } from "../store/Store";
+import axios from "axios";
 
 const UpdateModal = () => {
   const { showModal, setShowModal, handleUpdateData, selectedData } =
@@ -11,7 +12,7 @@ const UpdateModal = () => {
 
   if (!showModal || !selectedData) return null;
 
-  const handleUpdate = (e) => {
+  const handleUpdate = async (e) => {
     e.preventDefault();
 
     handleUpdateData(selectedData.email, {
@@ -19,7 +20,14 @@ const UpdateModal = () => {
       address: addressRef.current.value,
       number: numberRef.current.value,
     });
-
+    await axios.put(
+      `http://localhost:5000/data/updateData/${selectedData.email}`,
+      {
+        fullname: fullnameRef.current.value,
+        address: addressRef.current.value,
+        number: numberRef.current.value,
+      }
+    );
     alert("Data Updated Sucessfully");
 
     setShowModal(false);

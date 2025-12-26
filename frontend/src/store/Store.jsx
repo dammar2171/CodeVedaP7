@@ -1,3 +1,4 @@
+import axios from "axios";
 import { createContext, useEffect, useReducer, useState } from "react";
 
 export const StoreContext = createContext();
@@ -30,6 +31,7 @@ const StoreContextProvider = ({ children }) => {
   const [data, dispatch] = useReducer(dataReducer, []);
   const [showModal, setShowModal] = useState(false);
   const [selectedData, setSelectedData] = useState(null);
+  const [fetchedData, setFetchedData] = useState([]);
 
   const handleInsertData = (fullname, email, address, number) => {
     const addData = {
@@ -65,11 +67,21 @@ const StoreContextProvider = ({ children }) => {
     dispatch(updateData);
   };
 
-  useEffect(() => {}, []);
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get("http://localhost:5000/data/showData");
+        setFetchedData(response.data.data);
+      } catch (error) {
+        console.log("Error in fetching");
+      }
+    };
+    fetchData();
+  }, [fetchedData]);
   return (
     <StoreContext.Provider
       value={{
-        data,
+        fetchedData,
         showModal,
         setShowModal,
         selectedData,

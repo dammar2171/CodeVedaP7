@@ -1,4 +1,5 @@
 import { useContext, useRef } from "react";
+import axios from "axios";
 import "../css/Form.css";
 import { StoreContext } from "../store/Store";
 const Form = () => {
@@ -8,13 +9,19 @@ const Form = () => {
   const addressRef = useRef();
   const numberRef = useRef();
 
-  const handleForm = (e) => {
+  const handleForm = async (e) => {
     e.preventDefault();
     const fullname = fullnameRef.current.value;
     const email = emailRef.current.value;
     const address = addressRef.current.value;
     const number = numberRef.current.value;
 
+    await axios.post("http://localhost:5000/data/insertData", {
+      fullname,
+      email,
+      address,
+      number,
+    });
     handleInsertData(fullname, email, address, number);
 
     alert("Data Added successfully");

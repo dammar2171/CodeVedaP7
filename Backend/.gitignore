@@ -1,0 +1,5 @@
+#nodejs dependencies file
+node_modules
+
+#environment variables 
+.env
